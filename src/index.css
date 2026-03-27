@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+@theme {
+  --color-inverse-primary: #68abff;
+  --color-surface-tint: #0060ad;
+  --color-surface-container: #d9f2ff;
+  --color-surface-container-highest: #c3e8fb;
+  --color-surface-variant: #c3e8fb;
+  --color-on-surface-variant: #416474;
+  --color-on-tertiary-container: #4b595f;
+  --color-on-primary-fixed-variant: #003461;
+  --color-inverse-on-surface: #8f9fa9;
+  --color-secondary: #4b626e;
+  --color-error-container: #fa746f;
+  --color-on-tertiary: #f2faff;
+  --color-secondary-fixed: #cde6f4;
+  --color-surface-container-low: #e7f6ff;
+  --color-on-secondary-fixed: #2b424d;
+  --color-on-primary-fixed: #000c1e;
+  --color-secondary-fixed-dim: #bfd8e5;
+  --color-error-dim: #67040d;
+  --color-outline-variant: #94b7c9;
+  --color-primary-container: #68abff;
+  --color-tertiary-fixed-dim: #d1dfe6;
+  --color-on-surface: #103745;
+  --color-surface-container-lowest: #ffffff;
+  --color-on-primary: #f8f8ff;
+  --color-secondary-container: #cde6f4;
+  --color-primary-dim: #005498;
+  --color-on-secondary-fixed-variant: #475f6a;
+  --color-surface-bright: #f4faff;
+  --color-on-primary-container: #002b52;
+  --color-surface-container-high: #ceedfd;
+  --color-tertiary: #546167;
+  --color-outline: #5d8090;
+  --color-on-secondary: #f2faff;
+  --color-surface-dim: #bbdff2;
+  --color-on-error: #fff7f6;
+  --color-on-secondary-container: #3e5560;
+  --color-primary: #0060ad;
+  --color-on-background: #103745;
+  --color-inverse-surface: #011017;
+  --color-tertiary-container: #dfedf5;
+  --color-on-tertiary-fixed: #39474c;
+  --color-tertiary-fixed: #dfedf5;
+  --color-tertiary-dim: #48555b;
+  --color-primary-fixed: #68abff;
+  --color-on-tertiary-fixed-variant: #556369;
+  --color-secondary-dim: #3f5661;
+  --color-primary-fixed-dim: #599ef1;
+  --color-on-error-container: #6e0a12;
+  --color-error: #a83836;
+  --color-surface: #f4faff;
+  --color-background: #f4faff;
+
+  --font-headline: "Epilogue", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-label: "Manrope", sans-serif;
+  --font-serif: "Gloock", serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container;
+  }
+}
+
+
+@layer utilities {
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .font-serif-gloock {
+    font-family: 'Gloock', serif;
+    letter-spacing: -0.02em;
+  }
+
+  .btn-sparkle {
+    @apply relative inline-flex items-center justify-center font-bold px-8 py-4 bg-white text-black transition-all duration-700 cursor-pointer overflow-visible;
+    border-top-right-radius: 12px;
+    border-bottom-left-radius: 12px;
+    border-top-left-radius: 2px;
+    border-bottom-right-radius: 2px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  }
+
+  .btn-sparkle::after,
+  .btn-sparkle::before {
+    content: " ";
+    width: 14px;
+    height: 14px;
+    position: absolute;
+    border: 0px solid white;
+    transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  .btn-sparkle::after {
+    top: -2px;
+    left: -2px;
+    border-top: 5px solid var(--color-primary);
+    border-left: 5px solid var(--color-primary);
+  }
+
+  .btn-sparkle::before {
+    bottom: -2px;
+    right: -2px;
+    border-bottom: 5px solid var(--color-primary);
+    border-right: 5px solid var(--color-primary);
+  }
+
+  .btn-sparkle:hover {
+    border-radius: 0px;
+    @apply shadow-2xl;
+    transform: translateY(-2px);
+  }
+
+  .btn-sparkle:hover::after,
+  .btn-sparkle:hover::before {
+    width: calc(100% + 4px);
+    height: calc(100% + 4px);
+  }
+
+  /* Shimmer Effect for Confirm Appointment Button */
+  @property --shimmer {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 33deg;
+  }
+
+  @keyframes shimmer {
+    0% { --shimmer: 0deg; }
+    100% { --shimmer: 360deg; }
+  }
+
+  @keyframes shine {
+    0% { opacity: 0; }
+    15% { opacity: 1; }
+    55% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+
+  @keyframes text-shimmer {
+    0% { background-position: 100% center; }    
+    100% { background-position: -100% center; }    
+  }
+
+  .btn-shimmer-effect {
+    --glow-hue: 222deg;
+    --shadow-hue: 180deg;
+    --spring-easing: cubic-bezier(0.4, 0, 0.2, 1); /* Fallback for complex easing */
+    --spring-duration: 1.33s;
+    --inset: 40px;
+    --bg: #0B1528;
+
+    @apply relative inline-flex items-center justify-center font-bold px-8 py-4 cursor-pointer overflow-visible transition-all duration-300;
+    color: white;
+    background-image: linear-gradient(315deg, #ffc4ec -10%, #efdbfd 50%, #ffedd6 110%);
+    box-shadow: 0 2px 3px 1px hsl(var(--glow-hue) 50% 20% / 50%), inset 0 -10px 20px -10px hsla(var(--shadow-hue), 10%, 90%, 95%);
+    border-radius: 0.66em;
+    isolation: isolate;
+  }
+
+  .btn-shimmer-effect:hover:not(:active) {
+    scale: 1.1;
+    box-shadow: 0 4px 8px -2px hsl(var(--glow-hue) 50% 20% / 50%), inset 0 0 0 transparent;
+  }
+
+  .btn-shimmer-effect:active {
+    scale: 1.05;
+  }
+
+  .btn-shimmer-effect .shimmer-layer {
+    position: absolute;
+    inset: calc(var(--inset) * -1);
+    border-radius: inherit;
+    pointer-events: none;
+    mask-image: conic-gradient(
+        from var(--shimmer, 0deg),
+        transparent 0%,
+        transparent 20%,
+        black 36%,
+        black 45%,
+        transparent 50%,
+        transparent 70%,
+        black 85%,
+        black 95%,
+        transparent 100%
+    );
+    mask-size: cover;
+    mix-blend-mode: plus-lighter;
+    animation: shimmer 1s linear infinite both;
+  }
+
+  .btn-shimmer-effect:hover .shimmer-layer::before,
+  .btn-shimmer-effect:hover .shimmer-layer::after {
+    opacity: 1;
+    animation: shine 1.2s ease-in 1 forwards;
+  }
+
+  .btn-shimmer-effect .shimmer-layer::before,
+  .btn-shimmer-effect .shimmer-layer::after {
+    transition: all 0.5s ease;
+    opacity: 0;
+    content: "";
+    border-radius: inherit;
+    position: absolute;
+    mix-blend-mode: color;
+    inset: var(--inset);
+    pointer-events: none;
+  }
+
+  .btn-shimmer-effect .shimmer-layer::before {
+    box-shadow: 0 0 calc(var(--inset) * 0.1) 2px hsl(var(--glow-hue) 20% 95%),
+        0 0 calc(var(--inset) * 0.18) 4px hsl(var(--glow-hue) 20% 80%),
+        0 0 calc(var(--inset) * 0.33) 4px hsl(var(--glow-hue) 50% 70%),
+        0 0 calc(var(--inset) * 0.66) 5px hsl(var(--glow-hue) 100% 70%);
+    z-index: -1;
+  }
+
+  .btn-shimmer-effect .shimmer-layer::after {
+    box-shadow: inset 0 0 0 1px hsl(var(--glow-hue) 70% 95%),
+        inset 0 0 2px 1px hsl(var(--glow-hue) 100% 80%),
+        inset 0 0 5px 2px hsl(var(--glow-hue) 100% 70%);
+    z-index: 2;
+  }
+
+  .btn-shimmer-effect .shimmer-text {
+    color: transparent;
+    background-clip: text;
+    background-color: var(--bg);
+    background-image: linear-gradient(120deg, transparent, hsla(var(--glow-hue),100%,80%,0.66) 40%, hsla(var(--glow-hue),100%,90%,.9) 50%, transparent 52%);
+    background-repeat: no-repeat;
+    background-size: 300% 300%;
+    background-position: center 200%;
+  }
+
+  .btn-shimmer-effect:hover .shimmer-text {
+    animation: text-shimmer .66s ease-in 1 both;
+  }
+}
