@@ -1,0 +1,107 @@
+.gooey-button-wrapper {
+  display: inline-block;
+  position: relative;
+}
+
+.gooey-button-wrapper .button {
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--color-primary);
+  border: none;
+  color: var(--color-on-primary);
+  display: inline-block;
+  text-decoration: none;
+  user-select: none;
+  letter-spacing: 1px;
+  padding: 16px 32px;
+  transition: all 0.1s ease-out;
+  border-radius: 9999px; /* Pill shape for Pawfect Groomers */
+}
+
+.gooey-button-wrapper .button:hover {
+  background-color: var(--color-primary-dim);
+}
+
+.gooey-button-wrapper .button:active {
+  transform: scale(0.95);
+}
+
+.gooey-button-wrapper .button--bubble {
+  position: relative;
+  z-index: 2;
+  color: var(--color-on-primary);
+  background: none;
+}
+
+.gooey-button-wrapper .button--bubble:hover {
+  background: none;
+}
+
+.gooey-button-wrapper .button--bubble:hover + .button--bubble__effect-container .circle {
+  background: var(--color-primary-dim);
+}
+
+.gooey-button-wrapper .button--bubble:hover + .button--bubble__effect-container .effect-button {
+  background: var(--color-primary-dim);
+}
+
+.gooey-button-wrapper .button--bubble:active + .button--bubble__effect-container {
+  transform: scale(0.95);
+}
+
+.gooey-button-wrapper .button--bubble__container {
+  position: relative;
+  display: inline-block;
+}
+
+.gooey-button-wrapper .button--bubble__container .effect-button {
+  position: absolute;
+  width: 50%;
+  height: 25%;
+  top: 50%;
+  left: 25%;
+  z-index: 1;
+  transform: translateY(-50%);
+  background: var(--color-primary);
+  transition: background 0.1s ease-out;
+  border-radius: 9999px;
+}
+
+.gooey-button-wrapper .button--bubble__effect-container {
+  position: absolute;
+  display: block;
+  width: 200%;
+  height: 400%;
+  top: -150%;
+  left: -50%;
+  -webkit-filter: url("#goo");
+  filter: url("#goo");
+  transition: all 0.1s ease-out;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.gooey-button-wrapper .button--bubble__effect-container .circle {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  border-radius: 15px;
+  background: var(--color-primary);
+  transition: background 0.1s ease-out;
+}
+
+.gooey-button-wrapper .button--bubble__effect-container .circle.top-left {
+  top: 40%;
+  left: 27%;
+}
+
+.gooey-button-wrapper .button--bubble__effect-container .circle.bottom-right {
+  bottom: 40%;
+  right: 27%;
+}
+
+.gooey-button-wrapper .goo {
+  position: absolute;
+  visibility: hidden;
+  width: 1px;
+  height: 1px;
+}
